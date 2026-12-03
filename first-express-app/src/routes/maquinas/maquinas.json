@@ -1,0 +1,95 @@
+{
+  "maquina": {
+    "identificador": "VM-001",
+    "nombre": "Expendedora Planta 2",
+    "ubicacion": "Edificio A, Planta 2",
+    "estado": "operativa",
+    "ultima_actualizacion": "2026-11-26T13:02:00Z",
+    "pago": {
+      "efectivo": false,
+      "tarjeta": true,
+      "contactless": true,
+      "monedas_aceptadas": [
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1,
+        2
+      ],
+      "billetes_aceptados": [
+        5,
+        10,
+        20
+      ]
+    },
+    "inventario": [
+      {
+        "producto": {
+          "codigo": "P-101",
+          "nombre": "Agua mineral 500 ml",
+          "categoria": "bebidas",
+          "precio": 1.2,
+          "moneda": "EUR"
+        },
+        "stock_actual": 12,
+        "stock_maximo": 20
+      },
+      {
+        "producto": {
+          "codigo": "P-102",
+          "nombre": "Refresco de cola 330 ml",
+          "categoria": "bebidas",
+          "precio": 1.8,
+          "moneda": "EUR"
+        },
+        "stock_actual": 3,
+        "stock_maximo": 15
+      },
+      {
+        "producto": {
+          "codigo": "P-201",
+          "nombre": "Barrita de chocolate",
+          "categoria": "snacks",
+          "precio": 1.5,
+          "moneda": "EUR"
+        },
+        "stock_actual": 0,
+        "stock_maximo": 25
+      },
+      {
+        "producto": {
+          "codigo": "P-110",
+          "nombre": "Chocolate 100g",
+          "categoria": "aperitivos",
+          "precio": 2.49,
+          "moneda": "EUR"
+        },
+        "stock_actual": 45,
+        "stock_maximo": 100
+      },
+      {
+        "producto": {
+          "codigo": "P-111",
+          "nombre": "Chocolate 200g",
+          "categoria": "aperitivos",
+          "precio": 4.29,
+          "moneda": "EUR"
+        },
+        "stock_actual": 35,
+        "stock_maximo": 60
+      },
+      {
+        "producto": {
+          "codigo": "P-112",
+          "nombre": "Chocolate 300g",
+          "categoria": "aperitivos",
+          "precio": 6.19,
+          "moneda": "EUR"
+        },
+        "stock_actual": 35,
+        "stock_maximo": 60
+      }
+    ]
+  }
+}
