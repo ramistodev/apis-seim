@@ -161,7 +161,7 @@ router.patch("/producto", (req, res) => {
 });
 
 router.get("/:identificador", (req, res) => {
-  if (req.params.identificador !== Machine.machineJson.maquina.identificador) {
+  if (req.params.identificador.toString().toLowerCase() !== Machine.machineJson.maquina.identificador.toString().toLowerCase()) {
     return res.status(404).json({ error: "Máquina no encontrada" });
   }
 
