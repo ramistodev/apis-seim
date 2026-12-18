@@ -10,6 +10,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const vistaDirectory = path.join(currentDirectory, "routes", "vista");
+const createDirectory = path.join(vistaDirectory, "routes", "crear");
 
 app.use(express.json());
 app.use(cors());
@@ -17,6 +18,7 @@ app.use("/api", productRoutes);
 app.use("/api", characterRoutes);
 app.use("/api", maquinaRoutes);
 app.use("/vista", express.static(vistaDirectory));
+app.use("/crear", express.static(createDirectory));
 
 app.get("/", (req, res) => {
   res.json({ mensaje: "Servidor Express con pnpm funcionando" });

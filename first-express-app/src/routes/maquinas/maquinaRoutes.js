@@ -93,7 +93,13 @@ router.get("/inventario/:codigo", (req, res) => {
 
 router.post("/producto", (req, res) => {
   const { producto, stock_actual, stock_maximo } = req.body;
-  if (!producto || !stock_actual || !stock_maximo) {
+  if (
+    !producto ||
+    stock_actual === undefined ||
+    stock_actual === null ||
+    stock_maximo === undefined ||
+    stock_maximo === null
+  ) {
     return res.status(400).json({ error: "Faltan datos del producto" });
   }
 
@@ -116,9 +122,7 @@ router.post("/producto", (req, res) => {
 
   for (const product of Machine.machineJson.maquina.inventario) {
     if (product.producto.codigo === nuevoProducto.producto.codigo) {
-      return res
-        .status(400)
-        .json({ error: "El producto con aquel codigo ya existe" });
+      return res.status(400).json({ error: "El producto con aquel codigo ya existe" });
     }
   }
 
@@ -161,7 +165,10 @@ router.patch("/producto", (req, res) => {
 });
 
 router.get("/:identificador", (req, res) => {
-  if (req.params.identificador.toString().toLowerCase() !== Machine.machineJson.maquina.identificador.toString().toLowerCase()) {
+  if (
+    req.params.identificador.toString().toLowerCase() !==
+    Machine.machineJson.maquina.identificador.toString().toLowerCase()
+  ) {
     return res.status(404).json({ error: "Máquina no encontrada" });
   }
 

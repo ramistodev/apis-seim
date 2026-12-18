@@ -392,8 +392,9 @@
       </section>
     </main>
 
-    <script>
+    <script defer>
       const API_BASE = `${window.location.origin}/api/maquinas`;
+      var canChangePayment = true;
       const METODOS_PAGO = [
         { id: "efectivo", nombre: "Efectivo" },
         { id: "tarjeta", nombre: "Tarjeta" },
@@ -510,7 +511,13 @@
 
       async function actualizarMetodoPago(metodo, control) {
         const valorAnterior = !control.checked;
+        if (!canChangePayment) {
+          control.checked = valorAnterior;
+          return;
+        }
+
         control.disabled = true;
+        canChangePayment = false;
 
         try {
           const resultado = await solicitar(
@@ -536,6 +543,9 @@
           );
         } finally {
           control.disabled = false;
+          setTimeout(() => {
+            canChangePayment = true;
+          }, 100);
         }
       }
 

@@ -89,6 +89,28 @@
         },
         "stock_actual": 35,
         "stock_maximo": 60
+      },
+      {
+        "producto": {
+          "codigo": "asd",
+          "nombre": "asdad",
+          "categoria": "asdad",
+          "precio": 23,
+          "moneda": "EUR"
+        },
+        "stock_actual": 23,
+        "stock_maximo": 222
+      },
+      {
+        "producto": {
+          "codigo": "P-232",
+          "nombre": "asda",
+          "categoria": "Subnormal",
+          "precio": 23,
+          "moneda": "EUR"
+        },
+        "stock_actual": 232,
+        "stock_maximo": 2332
       }
     ]
   }
